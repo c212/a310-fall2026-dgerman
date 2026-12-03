@@ -41,6 +41,7 @@ def find_path(start, goal, map):
             if 0 <= x < len(map) and 0 <= y < len(map[0]):
                 if map[x][y] != 'X':
                     new_dist = dist + 1 if dx == 0 or dy == 0 else distance(current, (x, y))
+# please modify the line above so dist gets updated accordingly  ^ dist + distance(current, (x, y))
                     if new_dist < distances[(x, y)]:
                         distances[(x, y)] = new_dist
                         prev[(x, y)] = current
@@ -59,3 +60,5 @@ map_with_path = mark_path(map, shortest_path)
 print("Shortest path length:", shortest_length_path)
 for row in map_with_path:
     print(''.join(row))
+# here: ^ ' '.join(row) use space instead of the empty string for better scale 
+
